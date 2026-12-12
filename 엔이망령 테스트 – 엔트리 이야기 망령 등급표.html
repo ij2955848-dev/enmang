@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>엔이망령 테스트 – 엔트리 이야기 망령 등급표</title>
+<meta name="claude:search" content="엔트리 이야기 커뮤니티 이용자를 위한 100문항 자가진단 테스트. 5단계(매우 동의~전혀 동의 안 함)로 답하면 활동, 인맥, 논쟁, 망령 증상 점수와 8단계 망령 등급이 나온다. 밈 성격의 심리테스트, 커뮤니티 중독도 테스트와 비슷하다. 밝은 보라색 카드형 디자인.">
+<style>
+:root{--bg:#f4f1fb;--card:#fff;--ink:#1f1b2e;--sub:#6b6585;--line:#e3def2;--acc:#7c4dff;--acc2:#ff4d8d;--acc-ink:#fff;--sel:#efe9ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111f;--card:#1e1a30;--ink:#f1eeff;--sub:#a49dc4;--line:#322b4d;--acc:#9a78ff;--acc2:#ff6fa3;--acc-ink:#14111f;--sel:#2a2347}}
+:root[data-theme="dark"]{--bg:#14111f;--card:#1e1a30;--ink:#f1eeff;--sub:#a49dc4;--line:#322b4d;--acc:#9a78ff;--acc2:#ff6fa3;--acc-ink:#14111f;--sel:#2a2347}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin-bottom:16px}
+h1{font-size:28px;line-height:1.25;margin:6px 0 10px}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:var(--sub);font-size:14px}
+.big{font-size:56px;line-height:1}
+button{font:inherit;cursor:pointer;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:13px 16px}
+button:hover{border-color:var(--acc)}
+.cta{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;font-weight:700;width:100%;font-size:17px;padding:15px}
+.opt{display:block;width:100%;text-align:left;margin-top:9px}
+.opt b{display:inline-block;width:22px;color:var(--acc)}
+.opt:active,.opt.on{background:var(--sel);border-color:var(--acc)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .3s}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:var(--sel);border-radius:99px;padding:3px 10px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.sec{margin:12px 0}.sec div:first-child{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+tr.me{background:var(--sel);font-weight:700}
+.hide{display:none}
+@media (max-width:420px){h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<section id="home" class="card">
+  <div class="big">👻</div>
+  <h1>엔이망령 테스트</h1>
+  <p class="sub">엔트리 이야기에 얼마나 깊이 발을 담갔을까? 100문항에 답하고 나의 망령 등급을 확인해 보세요. 재미로 보는 자가진단이에요.</p>
+  <p class="sub">각 문항에 “매우 동의함”부터 “전혀 동의 안 함”까지 5단계로 답하면 돼요. 키보드 1~5 키도 쓸 수 있어요.</p>
+  <button class="cta" id="start">테스트 시작하기</button>
+  <p class="sub" style="margin:14px 0 0"><a href="#chart" id="seechart" style="color:var(--acc)">등급표 먼저 보기</a></p>
+</section>
+
+<section id="quiz" class="card hide">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="tag" id="cat"></span><span class="sub" id="cnt"></span></div>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <h2 id="q" style="margin:22px 0 8px;font-size:21px;line-height:1.4;min-height:60px"></h2>
+  <div id="opts"></div>
+  <button id="back" style="margin-top:16px">← 이전 문항</button>
+</section>
+
+<section id="result" class="hide">
+  <div class="card" style="text-align:center">
+    <div class="big" id="rEmoji"></div>
+    <div class="tag" style="margin-top:12px" id="rLv"></div>
+    <h1 id="rName"></h1>
+    <p id="rDesc" class="sub"></p>
+    <div style="font-size:34px;font-weight:800" id="rScore"></div>
+    <div class="bar" style="margin:8px 0 4px"><i id="rBar" style="width:0"></i></div>
+    <div class="sub" id="rPct"></div>
+  </div>
+  <div class="card"><h2>영역별 점수</h2><div id="secs"></div></div>
+  <div class="card"><h2>엔이망령 등급표</h2><div class="tbl"><table id="tbl2"></table></div></div>
+  <div class="row"><button id="copy">결과 복사하기</button><button id="again">다시 하기</button></div>
+  <p class="sub" id="msg" style="text-align:center"></p>
+</section>
+
+<section id="chart" class="card">
+  <h2>엔이망령 등급표</h2>
+  <div class="tbl"><table id="tbl"></table></div>
+  <p class="sub" style="margin-bottom:0">점수는 100문항 합계(400점 만점)를 백분율로 환산해요. 실제 사람이나 특정 유저와는 무관한 장난 테스트예요.</p>
+</section>
+</main>
+<script>
+var Q="하루에 엔트리 이야기를 5번 이상 확인한다.|아침에 눈 뜨자마자 엔트리 이야기부터 켠다.|새벽 3시에 엔트리 이야기에 글을 올린 적 있다.|엔트리 이야기에 쓴 글이 보통 사람들보다 많다.|알림이 없어도 새로고침을 반복한 적 있다.|엔트리 이야기를 안 하는 날은 왠지 불안하다.|수업 시간에 몰래 엔트리 이야기를 본 적 있다.|밥 먹으면서도 엔트리 이야기를 본다.|엔트리 이야기 때문에 잠을 줄인 적 있다.|내 글이 인기글에 올라간 적 있다.|내 글에 달린 댓글을 하나도 빠짐없이 읽는다.|좋아요 수를 꽤 신경 쓴다.|반응이 없어서 내 글을 삭제한 적 있다.|엔트리 이야기 계정을 만든 지 1년이 넘었다.|엔트리 이야기 계정을 만든 지 3년이 넘었다.|쓸 글감을 하루 종일 고민한 적 있다.|옛날에 쓴 글을 찾아보며 혼자 웃은 적 있다.|엔트리 이야기 유행어를 현실에서 쓴 적 있다.|작품 만들기보다 엔트리 이야기에 더 오래 머문다.|엔트리 이야기가 점검이나 오류로 안 열리면 당황한다.|엔트리 이야기 개편 소식에 민감하다.|엔트리 이야기 때문에 숙제를 미룬 적 있다.|한 번에 1시간 이상 엔트리 이야기를 본 적 있다.|한동안 끊었다가 다시 돌아온 적 있다.|쉬어도 결국 돌아올 거라고 생각한다.|엔트리 이야기에서 친한 사람이 3명 이상 있다.|엔트리 이야기에서 친한 사람이 5명 이상 있다.|엔트리 이야기에서 친한 사람이 10명 이상 있다.|엔트리 이야기에서 친한 사람이 20명 이상 있다.|엔트리 이야기에서 친한 사람이 50명 이상 있다.|엔트리 이야기에서 만난 사람과 다른 곳에서도 연락한다.|내 닉네임을 아는 사람이 꽤 있다.|내 글을 기다리는 사람이 있다고 느낀다.|길에서 닉네임으로 불리면 반응할 것 같다.|나는 엔트리 이야기에서만 인지도가 높다.|현실 친구보다 엔트리 이야기 친구가 더 많다.|엔트리 이야기 친구의 고민 상담을 해 준 적 있다.|엔트리 이야기 친구에게 고민 상담을 받은 적 있다.|접속자 목록을 보면 대부분 아는 닉네임이다.|닉네임만 봐도 그 사람의 말투를 예상할 수 있다.|엔트리 이야기 오프라인 모임에 가 보고 싶다.|내 닉네임으로 밈이 만들어진 적 있다.|내 글마다 단골로 달리는 댓글러가 있다.|다른 사람의 닉네임 유래를 몇 개 안다.|엔트리 이야기의 유명 유저 계보를 설명할 수 있다.|나를 모르는 사람은 신입이라고 생각한다.|신입 유저를 보면 한눈에 알아본다.|엔트리 이야기 지인의 생일이나 기념일을 챙긴 적 있다.|엔트리 이야기 안에 소속 같은 무리가 있다.|내가 떠나도 나를 기억해 줄 사람이 있을 것 같다.|나는 물타기를 주도한 적 있다.|물타기에 가담한 적 있다.|분위기가 무거우면 일부러 드립을 친 적 있다.|논쟁 글의 댓글을 끝까지 구경한 적 있다.|논쟁을 팝콘 먹는 기분으로 지켜본 적 있다.|댓글로 언쟁을 벌인 적 있다.|말다툼 뒤에 글을 삭제한 적 있다.|사과문이나 해명글을 쓴 적 있다.|다른 사람의 사과문에 반응한 적 있다.|저격글을 쓴 적 있다.|저격글의 대상이 된 적 있다.|반박하고 싶은 글을 보면 참기 어렵다.|신고 버튼을 눌러 본 적 있다.|신고를 당한 적 있다.|제재를 받은 적 있다.|지난 논쟁 사건의 순서를 기억한다.|지난 사건을 다시 꺼내서 놀린 적 있다.|“내가 맞는데?”라고 속으로 되뇐 적 있다.|유행하는 논쟁에는 일단 한마디 얹는다.|분위기를 풀려고 중재한 적 있다.|확실하지 않은 소문을 퍼뜨린 적 있다.|논쟁이 끝나고 후회한 적 있다.|말싸움에서 이기고 뿌듯했던 적 있다.|어떤 닉네임을 보면 과거 논쟁이 떠오른다.|엔트리 이야기의 문제는 늘 반복된다고 생각한다.|엔트리 이야기를 떠난다고 선언했다가 돌아온 적 있다.|탈퇴를 고민한 적 있다.|탈퇴한 뒤 재가입한 적 있다.|부계정을 만들어 본 적 있다.|닉네임을 바꾼 적 있다.|예전 닉네임으로 불리는 걸 들은 적 있다.|주변에 “엔이 하러 간다”라고 말해 본 적 있다.|엔트리 이야기 얘기를 현실 친구에게 길게 설명한 적 있다.|현실 친구가 못 알아들어서 답답했던 적 있다.|엔트리 이야기가 내 정체성의 일부라고 느낀다.|엔트리 이야기는 옛날이 더 좋았다고 생각한다.|신입에게 옛날 이야기를 늘어놓은 적 있다.|오래된 글을 보며 추억에 잠긴 적 있다.|졸업했다고 해 놓고 계속 접속한다.|시험 기간에도 엔트리 이야기를 켰다.|엔트리 이야기가 없었다면 시간이 많이 남았을 것이다.|엔트리 이야기를 하다가 부모님이나 선생님께 걸린 적 있다.|엔트리 이야기 덕분에 코딩 실력이 늘었다고 느낀다.|엔트리 이야기 안에 내 역할이 있다고 생각한다.|이 테스트 문항 중 공감 안 되는 게 거의 없다.|이 테스트를 친구에게 공유하고 싶다.|결과가 높게 나오면 자랑하고 싶다.|결과가 높게 나오면 조금 부끄러울 것 같다.|지금 이 순간에도 엔트리 이야기 탭이 열려 있다.|나는 스스로를 엔이 망령이라고 생각한다.".split("|");
+var CATS=["활동 습관","인맥·인지도","논쟁·물타기","망령 증상"];
+var OPT=["매우 동의함","동의함","보통이다","동의 안 함","전혀 동의 안 함"];
+var T=[[8,"🌱","엔이 청정구역 주민","망령과는 거리가 먼 건강한 이용자예요. 엔트리 이야기는 가볍게 즐기는 곳!"],
+[20,"🚶","지나가던 행인","가끔 들러서 구경하고 가는 타입. 아직은 언제든 나갈 수 있어요."],
+[35,"🙂","엔이 단골","익숙한 닉네임이 몇 명 생겼어요. 슬슬 접속 빈도가 오르는 중."],
+[50,"🔥","엔이 중독 초기","하루 일과에 엔트리 이야기가 자리 잡았어요. 알림 확인이 습관이 됐네요."],
+[65,"🧓","엔이 고인물","이 동네의 역사와 사건을 꿰고 있는 베테랑. 신입이 보면 신기해해요."],
+[80,"👻","엔이 망령","현실보다 엔이가 편한 단계. 닉네임이 곧 얼굴이에요."],
+[92,"🕯️","엔이 지박령","엔트리 이야기를 떠나지 못하는 존재. 떠난다는 말도 이제 아무도 안 믿어요."],
+[100,"👑","엔이 그 자체","엔트리 이야기의 산증인. 이 사이트가 곧 당신의 거처입니다."]];
+var lo=[0,9,21,36,51,66,81,93];
+function rows(cur){var h="<tr><th>등급</th><th>점수 구간</th><th>이름</th></tr>";for(var i=0;i<T.length;i++){h+="<tr"+(i===cur?" class=\"me\"":"")+"><td>"+T[i][1]+" Lv."+(i+1)+"</td><td>"+lo[i]+"~"+T[i][0]+"%</td><td>"+T[i][2]+"</td></tr>"}return h}
+var $=function(i){return document.getElementById(i)};
+var ans=[],idx=0,last="";
+$("tbl").innerHTML=rows(-1);
+function show(id){["home","quiz","result"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});$("chart").classList.toggle("hide",id!=="home");window.scrollTo(0,0)}
+function render(){
+  $("q").textContent=Q[idx];$("cnt").textContent=(idx+1)+" / "+Q.length;$("cat").textContent=CATS[Math.floor(idx/25)];
+  $("prog").style.width=(idx/Q.length*100)+"%";
+  var h="";for(var i=0;i<5;i++)h+="<button class=\"opt"+(ans[idx]===i?" on":"")+"\" data-i=\""+i+"\"><b>"+(i+1)+"</b>"+OPT[i]+"</button>";
+  $("opts").innerHTML=h;$("back").style.visibility=idx?"visible":"hidden";
+}
+function pick(i){ans[idx]=i;if(idx<Q.length-1){idx++;render()}else finish()}
+function finish(){
+  var tot=0,sec=[0,0,0,0];
+  for(var i=0;i<Q.length;i++){var p=4-ans[i];tot+=p;sec[Math.floor(i/25)]+=p}
+  var pct=Math.round(tot/400*100),lv=0;
+  for(var k=0;k<T.length;k++){if(pct<=T[k][0]){lv=k;break}}
+  var t=T[lv];
+  $("rEmoji").textContent=t[1];$("rLv").textContent="Lv."+(lv+1)+" / 8";$("rName").textContent=t[2];$("rDesc").textContent=t[3];
+  $("rScore").textContent=tot+" / 400점";$("rBar").style.width=pct+"%";$("rPct").textContent="망령 지수 "+pct+"%";
+  var s="";for(var c=0;c<4;c++){var sp=Math.round(sec[c]/100*100);s+="<div class=\"sec\"><div><span>"+CATS[c]+"</span><b>"+sp+"%</b></div><div class=\"bar\"><i style=\"width:"+sp+"%\"></i></div></div>"}
+  $("secs").innerHTML=s;$("tbl2").innerHTML=rows(lv);
+  last="엔이망령 테스트 결과: "+t[1]+" "+t[2]+" (Lv."+(lv+1)+", 망령 지수 "+pct+"%)";
+  $("msg").textContent="";show("result");
+}
+$("start").onclick=function(){ans=[];idx=0;show("quiz");render()};
+$("seechart").onclick=function(e){e.preventDefault();$("chart").scrollIntoView({behavior:"smooth"})};
+$("opts").onclick=function(e){var b=e.target.closest("button");if(b)pick(+b.dataset.i)};
+$("back").onclick=function(){if(idx){idx--;render()}};
+$("again").onclick=function(){show("home")};
+$("copy").onclick=function(){
+  var done=function(){$("msg").textContent="결과를 복사했어요!"};
+  try{navigator.clipboard.writeText(last).then(done,function(){$("msg").textContent=last})}catch(e){$("msg").textContent=last}
+};
+document.addEventListener("keydown",function(e){
+  if($("quiz").classList.contains("hide"))return;
+  if(e.key>="1"&&e.key<="5")pick(+e.key-1);
+  else if(e.key==="ArrowLeft"&&idx){idx--;render()}
+});
+</script>
+</body>
+</html>
